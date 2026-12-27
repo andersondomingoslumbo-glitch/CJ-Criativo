@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "Perfil de Cliente",
+      "description": "Dados privados do cliente autenticado no portal CJ Criativo.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 180 },
+        "company": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["client"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "company", "phone", "role", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "Mensagem de Contacto",
+      "description": "Submissão pública do formulário de contactos.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["novo", "em_analise", "respondido"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "subject", "message", "status", "createdAt"]
+    },
+    "PublicProposal": {
+      "title": "Pedido de Proposta Público",
+      "description": "Pedido comercial enviado por visitante não autenticado.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "company": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "service": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "budget": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["recebido", "em_analise", "proposta_enviada", "concluido"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "company", "email", "phone", "service", "budget", "description", "attachmentName", "status", "createdAt"]
+    },
+    "ClientProposal": {
+      "title": "Pedido de Proposta do Cliente",
+      "description": "Pedido comercial associado a um cliente autenticado.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reference": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "company": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "service": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "budget": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["recebido", "em_analise", "proposta_enviada", "aprovado", "cancelado"] },
+        "adminNote": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "reference", "name", "company", "email", "phone", "service", "budget", "description", "attachmentName", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "ClientProject": {
+      "title": "Projeto de Cliente",
+      "description": "Projeto em acompanhamento na Área de Cliente.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["em_planeamento", "em_execucao", "em_revisao", "concluido"] },
+        "progressPercent": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "nextStep": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "status", "progressPercent", "summary", "nextStep", "createdAt", "updatedAt"]
+    },
+    "ClientDocument": {
+      "title": "Documento de Cliente",
+      "description": "Referência a documento ou ficheiro disponibilizado ao cliente.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "docType": { "type": "string", "enum": ["proposta", "contrato", "entregavel", "guia"] },
+        "fileUrl": { "type": "string", "minLength": 8, "maxLength": 600 },
+        "note": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "docType", "fileUrl", "note", "createdAt"]
+    },
+    "ClientNotification": {
+      "title": "Notificação de Cliente",
+      "description": "Aviso privado apresentado no painel do cliente.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "message", "read", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "Pedido de Suporte",
+      "description": "Registo de atendimento e suporte na Área de Cliente.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["aberto", "em_atendimento", "fechado"] },
+        "adminReply": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "message", "status", "adminReply", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfis privados de clientes, acessíveis apenas ao próprio utilizador ou administrador."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Mensagens enviadas pelo formulário público de contactos. Leitura restrita a administradores."
+    },
+    "/public_proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/PublicProposal" },
+      "description": "Pedidos comerciais submetidos sem sessão iniciada. Leitura restrita a administradores."
+    },
+    "/proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/ClientProposal" },
+      "description": "Pedidos comerciais de clientes autenticados com isolamento estrito por ownerId."
+    },
+    "/client_projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ClientProject" },
+      "description": "Projetos ativos de cada cliente geridos pelo administrador."
+    },
+    "/client_documents/{documentId}": {
+      "schema": { "$ref": "#/entities/ClientDocument" },
+      "description": "Documentos e ligações disponibilizados ao cliente."
+    },
+    "/client_notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/ClientNotification" },
+      "description": "Notificações privadas do painel de cliente."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Pedidos de suporte e histórico de atendimento do cliente."
+    }
+  }
+}

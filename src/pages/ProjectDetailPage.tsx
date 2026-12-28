@@ -40,16 +40,16 @@ export function ProjectDetailPage() {
           className="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 hover:text-[#0B0B0B] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Voltar aos projetos
+          Voltar ao portefólio
         </Link>
 
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
             <span className="font-semibold text-[#FF6A00]">{project.category}</span>
             <span aria-hidden="true">·</span>
-            <span>{project.year}</span>
-            <span aria-hidden="true">·</span>
-            <span>Projeto demonstrativo</span>
+            <span className="font-medium text-[#0B0B0B]">
+              {project.isDemo ? 'Demonstração' : 'Trabalho realizado'}
+            </span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#0B0B0B]">
             {project.title}
@@ -64,8 +64,26 @@ export function ProjectDetailPage() {
             src={project.image}
             alt={project.title}
             className="w-full h-full object-cover"
+            priority
           />
         </div>
+
+        {project.gallery && project.gallery.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {project.gallery.map((imgUrl, idx) => (
+              <div
+                key={imgUrl}
+                className="aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-200/70"
+              >
+                <SafeImage
+                  src={imgUrl}
+                  alt={`${project.title} — imagem complementar ${idx + 1}`}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-4">
           <div className="space-y-5">

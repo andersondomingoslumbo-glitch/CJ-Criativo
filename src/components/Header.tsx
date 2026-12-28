@@ -97,13 +97,13 @@ export function Header() {
           <NavLink to="/sobre" className={({ isActive }) => linkClass(isActive)}>
             {({ isActive }) => (
               <>
-                Sobre nós
+                Sobre Nós
                 {isActive && <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#FF6A00]" />}
               </>
             )}
           </NavLink>
 
-          {/* Dropdown de Serviços (6 categorias oficiais — sem "Soluções Personalizadas") */}
+          {/* Dropdown de Serviços */}
           <div
             ref={dropdownRef}
             className="relative"
@@ -147,10 +147,13 @@ export function Header() {
                       </Link>
                     ))}
                   </div>
-                  <div className="mt-3 pt-3 border-t border-neutral-100 px-3.5 flex items-center justify-between">
-                    <span className="text-xs text-neutral-500">
-                      Explore todas as áreas e subcategorias.
-                    </span>
+                  <div className="mt-3 pt-3 border-t border-neutral-100 px-3.5 flex items-center justify-between gap-4">
+                    <Link
+                      to="/solucoes-personalizadas"
+                      className="text-xs text-neutral-600 hover:text-[#0B0B0B] transition-colors whitespace-nowrap"
+                    >
+                      Soluções Personalizadas
+                    </Link>
                     <Link
                       to="/servicos"
                       className="text-xs font-semibold text-[#FF6A00] hover:text-[#E05D00] transition-colors whitespace-nowrap"
@@ -166,7 +169,7 @@ export function Header() {
           <NavLink to="/projetos" className={({ isActive }) => linkClass(isActive)}>
             {({ isActive }) => (
               <>
-                Projetos
+                Portefólio
                 {isActive && <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#FF6A00]" />}
               </>
             )}
@@ -190,7 +193,7 @@ export function Header() {
         <div className="hidden lg:flex items-center shrink-0">
           <Link
             to="/solicitar-proposta"
-            className="px-5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 transition-colors bg-[#FF6A00] text-white hover:bg-[#E05D00]"
+            className="cj-btn-gradient px-5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 text-white"
           >
             Solicitar proposta
           </Link>
@@ -238,7 +241,7 @@ export function Header() {
                 }`
               }
             >
-              Sobre nós
+              Sobre Nós
             </NavLink>
 
             {/* Submenu móvel de Serviços */}
@@ -288,7 +291,7 @@ export function Header() {
                 }`
               }
             >
-              Projetos
+              Portefólio
             </NavLink>
             <NavLink
               to="/contactos"

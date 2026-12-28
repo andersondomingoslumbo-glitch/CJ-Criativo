@@ -11,6 +11,7 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { ContactsPage } from './pages/ContactsPage';
 import { ProposalPage } from './pages/ProposalPage';
+import { CustomSolutionsPage } from './pages/CustomSolutionsPage';
 import { ClientAreaPage } from './pages/ClientAreaPage';
 import { LegalPage } from './pages/LegalPage';
 
@@ -48,9 +49,11 @@ export default function App() {
               <Route path="/projetos/:slug" element={<ProjectDetailPage />} />
               <Route path="/contactos" element={<ContactsPage />} />
               <Route path="/solicitar-proposta" element={<ProposalPage />} />
+              <Route path="/solucoes-personalizadas" element={<CustomSolutionsPage />} />
               <Route path="/area-cliente" element={<ClientAreaPage />} />
               <Route path="/privacidade" element={<LegalPage type="privacidade" />} />
               <Route path="/termos" element={<LegalPage type="termos" />} />
+              <Route path="/cookies" element={<LegalPage type="cookies" />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Layout>

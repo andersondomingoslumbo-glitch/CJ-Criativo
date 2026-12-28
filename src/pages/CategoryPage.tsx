@@ -146,19 +146,13 @@ export function CategoryPage() {
                 <p className="text-sm text-neutral-600 leading-relaxed mt-2.5 flex-1">
                   {service.shortDescription}
                 </p>
-                <div className="pt-5 mt-5 border-t border-neutral-100 flex items-center justify-between gap-4">
+                <div className="pt-5 mt-5 border-t border-neutral-100">
                   <Link
                     to={`/servicos/${service.slug}`}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B0B0B] hover:text-[#FF6A00] transition-colors"
                   >
-                    <span>Ver serviço</span>
+                    <span>Ver mais</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                  <Link
-                    to={`/solicitar-proposta?servico=${encodeURIComponent(service.title)}`}
-                    className="text-sm font-medium text-[#FF6A00] hover:text-[#E05D00] transition-colors whitespace-nowrap"
-                  >
-                    Solicitar
                   </Link>
                 </div>
               </div>

@@ -10,9 +10,9 @@ export function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState('todos');
 
   usePageSeo({
-    title: 'Projetos e Portefólio — CJ Criativo',
+    title: 'Portefólio — CJ Criativo',
     description:
-      'Galeria demonstrativa das soluções visuais, digitais e tecnológicas da CJ Criativo.',
+      'Explore os trabalhos realizados e demonstrações conceptuais da CJ Criativo em Angola, com distinção transparente.',
     path: '/projetos',
   });
 
@@ -29,13 +29,13 @@ export function ProjectsPage() {
     <div className="bg-white pt-28 md:pt-36 pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-5">
-          <p className="text-sm font-semibold text-[#FF6A00]">Projetos</p>
+          <p className="text-sm font-semibold text-[#FF6A00]">Portefólio</p>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#0B0B0B] leading-tight">
-            Portefólio de soluções e estudos demonstrativos.
+            Trabalhos realizados e demonstrações.
           </h1>
           <p className="text-lg text-neutral-600 leading-relaxed max-w-2xl">
-            Enquanto os casos reais aprovados são preparados para publicação, apresentamos modelos
-            demonstrativos claramente identificados para ilustrar a nossa abordagem de trabalho.
+            Cada item identifica com clareza se corresponde a um trabalho realizado ou a uma
+            demonstração conceptual. Não atribuímos demonstrações a clientes reais.
           </p>
         </div>
 
@@ -89,9 +89,9 @@ export function ProjectsPage() {
                 <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
                   <span>{project.category}</span>
                   <span aria-hidden="true">·</span>
-                  <span>{project.year}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Projeto demonstrativo</span>
+                  <span className="font-semibold text-[#0B0B0B]">
+                    {project.isDemo ? 'Demonstração' : 'Trabalho realizado'}
+                  </span>
                 </div>
                 <h2 className="text-2xl font-bold text-[#0B0B0B] mt-2 group-hover:text-[#FF6A00] transition-colors">
                   {project.title}

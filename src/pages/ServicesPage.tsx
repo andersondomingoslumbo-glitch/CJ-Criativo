@@ -18,7 +18,7 @@ export function ServicesPage() {
   usePageSeo({
     title: 'Serviços — CJ Criativo',
     description:
-      'Explore os serviços da CJ Criativo organizados em Tecnologia, Design e Gráfica, Marketing Digital, Documentos e Emprego, Viagens e Reservas, e Informática e Suporte Técnico.',
+      'Explore o catálogo completo da CJ Criativo: Tecnologia, Design & Gráfica, Marketing Digital, Documentos, Viagens & Reservas, Informática e Soluções Personalizadas.',
     path: '/servicos',
   });
 
@@ -42,15 +42,15 @@ export function ServicesPage() {
         <div className="max-w-3xl space-y-5">
           <p className="text-sm font-semibold text-[#FF6A00]">Serviços</p>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#0B0B0B] leading-tight">
-            Soluções organizadas por categoria.
+            Catálogo completo de soluções.
           </h1>
           <p className="text-lg text-neutral-600 leading-relaxed max-w-2xl">
-            Selecione uma categoria para explorar as subcategorias e os serviços disponíveis, ou
-            aceda diretamente à página individual de cada solução.
+            Cada serviço dispõe de página própria com âmbito, condições, limitações e perguntas
+            frequentes. Todos os valores são apresentados sob consulta após análise do pedido.
           </p>
         </div>
 
-        {/* Barra de filtros interativos */}
+        {/* Filtros interativos */}
         <div className="mt-10 flex flex-wrap items-center gap-2 border-b border-neutral-200 pb-6">
           <button
             type="button"
@@ -77,6 +77,12 @@ export function ServicesPage() {
               {category.name}
             </button>
           ))}
+          <Link
+            to="/solucoes-personalizadas"
+            className="px-4 py-2 rounded-lg text-sm font-medium bg-neutral-100 text-[#FF6A00] hover:bg-neutral-200 transition-colors whitespace-nowrap"
+          >
+            Soluções Personalizadas
+          </Link>
         </div>
       </section>
 
@@ -109,46 +115,69 @@ export function ServicesPage() {
                     to={`/servicos/categoria/${category.slug}`}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-[#FF6A00] hover:text-[#E05D00] transition-colors"
                   >
-                    <span>Abrir página da categoria</span>
+                    <span>Explorar categoria</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {category.services.map((service) => (
                 <article
                   key={service.slug}
-                  className="p-6 rounded-2xl bg-neutral-50 border border-neutral-200/80 flex flex-col justify-between gap-6"
+                  className="group flex flex-col bg-white rounded-2xl border border-neutral-200/80 overflow-hidden transition-shadow duration-200 hover:shadow-[0_14px_34px_rgba(11,11,11,0.06)]"
                 >
-                  <div className="space-y-2.5">
-                    <p className="text-xs text-neutral-500">{service.subcategory}</p>
+                  <div className="p-3 pb-0">
+                    <div className="aspect-[4/3] overflow-hidden cj-media-frame bg-neutral-100">
+                      <SafeImage
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  </div>
+                  <div className="p-6 flex flex-col flex-1">
                     <h3 className="text-lg font-bold text-[#0B0B0B]">{service.title}</h3>
-                    <p className="text-sm text-neutral-600 leading-relaxed">
+                    <p className="text-sm text-neutral-600 leading-relaxed mt-2 flex-1">
                       {service.shortDescription}
                     </p>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-neutral-200/70">
-                    <Link
-                      to={`/servicos/${service.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B0B0B] hover:text-[#FF6A00] transition-colors"
-                    >
-                      <span>Ver serviço</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                    <Link
-                      to={`/solicitar-proposta?servico=${encodeURIComponent(service.title)}`}
-                      className="text-sm font-semibold text-[#FF6A00] hover:text-[#E05D00] transition-colors"
-                    >
-                      Solicitar
-                    </Link>
+                    <div className="pt-5 mt-5 border-t border-neutral-100">
+                      <Link
+                        to={`/servicos/${service.slug}`}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B0B0B] hover:text-[#FF6A00] transition-colors"
+                      >
+                        <span>Ver mais</span>
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
                   </div>
                 </article>
               ))}
             </div>
           </div>
         ))}
+
+        {/* Bloco Soluções Personalizadas */}
+        <div className="cj-surface-dark-gradient text-white rounded-3xl px-8 py-14 sm:px-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-sm font-semibold text-[#FF6A00]">Soluções Personalizadas</p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Tem uma necessidade diferente? Vamos encontrar uma solução.
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
+              Apresente-nos o seu pedido específico para avaliarmos possibilidades e preparar uma
+              proposta adequada.
+            </p>
+          </div>
+          <Link
+            to="/solucoes-personalizadas"
+            className="cj-btn-gradient inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg text-white text-sm font-semibold whitespace-nowrap shrink-0"
+          >
+            <span>Ver mais</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </section>
     </div>
   );

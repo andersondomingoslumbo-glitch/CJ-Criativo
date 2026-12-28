@@ -3,103 +3,176 @@ export interface ProjectItem {
   title: string;
   category: string;
   categorySlug: string;
-  year: string;
-  isDemo: true;
+  isDemo: boolean;
   shortDescription: string;
   description: string;
   scope: string[];
   outcomes: string[];
   image: string;
+  gallery?: string[];
 }
 
 export const DEMO_PROJECTS: ProjectItem[] = [
   {
-    slug: 'conceito-identidade-corporativa',
-    title: 'Sistema de Identidade Corporativa',
-    category: 'Design e Gráfica',
-    categorySlug: 'design-grafica',
-    year: 'Demonstrativo',
+    slug: 'conceito-website-consultoria-juridica',
+    title: 'Conceito de Website — Consultoria Jurídica',
+    category: 'Tecnologia',
+    categorySlug: 'tecnologia',
     isDemo: true,
     shortDescription:
-      'Conceito demonstrativo de arquitetura de marca, papelaria executiva e manual visual.',
+      'Demonstração de website institucional estruturado para credibilidade, áreas de actuação e contacto directo.',
     description:
-      'Este estudo demonstrativo ilustra a abordagem da CJ Criativo na construção de sistemas de identidade visual preparados para aplicação consistente em suportes físicos e digitais.',
+      'Modelo demonstrativo concebido para ilustrar como estruturamos websites institucionais de serviços especializados, priorizando leitura clara, confiança visual e adaptação móvel.',
     scope: [
-      'Arquitetura visual e regras tipográficas.',
-      'Definição cromática de alto contraste.',
-      'Aplicações institucionais e guias de uso.',
+      'Arquitetura institucional limpa e hierarquia tipográfica clara.',
+      'Secções dedicadas a áreas de actuação e pedido de contacto.',
+      'Adaptação responsiva a telemóveis, tablets e computadores.',
     ],
     outcomes: [
-      'Item demonstrativo — sem métricas reais associadas.',
-      'Apresenta o padrão visual adotado pela CJ Criativo em projetos de marca.',
+      'Demonstração conceptual — não representa cliente real contratado.',
+      'Sem métricas comerciais declaradas.',
+    ],
+    image: '/src/assets/images/service_digital_web_1798410246192.jpg',
+    gallery: [
+      '/src/assets/images/catalog_ecommerce_web_1798466720906.jpg',
+    ],
+  },
+  {
+    slug: 'sistema-identidade-visual-corporativa',
+    title: 'Sistema de Identidade Visual Corporativa',
+    category: 'Design & Gráfica',
+    categorySlug: 'design-grafica',
+    isDemo: true,
+    shortDescription:
+      'Demonstração de arquitectura visual corporativa com logótipo, paleta de cores e papelaria executiva.',
+    description:
+      'Estudo demonstrativo focado na consistência visual entre logótipo, cartões de visita, materiais institucionais e comunicação digital.',
+    scope: [
+      'Definição cromática de alto contraste e tipografia de apoio.',
+      'Aplicações em cartões de visita e documentos institucionais.',
+      'Orientações básicas de coerência visual.',
+    ],
+    outcomes: [
+      'Demonstração conceptual — não atribuída a nenhuma empresa real.',
+      'Ilustra o padrão visual aplicado pela CJ Criativo.',
+    ],
+    image: '/src/assets/images/catalog_branding_print_1798466722205.jpg',
+  },
+  {
+    slug: 'sistema-marca-comercial-ponto-venda',
+    title: 'Sistema de Marca Comercial e Ponto de Venda',
+    category: 'Design & Gráfica',
+    categorySlug: 'design-grafica',
+    isDemo: true,
+    shortDescription:
+      'Demonstração de peças promocionais, banners e sinalética comercial integradas para divulgação local.',
+    description:
+      'Conceito demonstrativo desenvolvido para exemplificar como diferentes materiais comerciais — flyers, cartazes, lonas e artes digitais — comunicam em conjunto.',
+    scope: [
+      'Sistema gráfico para materiais promocionais e ponto de venda.',
+      'Adaptação para formatos digitais e impressão de grande formato.',
+      'Hierarquia pensada para leitura rápida à distância.',
+    ],
+    outcomes: [
+      'Demonstração conceptual — sem associação a cliente real.',
     ],
     image: '/src/assets/images/service_design_comunicacao_1798410245609.jpg',
   },
   {
-    slug: 'conceito-plataforma-institucional',
-    title: 'Plataforma Web Institucional',
-    category: 'Tecnologia',
-    categorySlug: 'tecnologia',
-    year: 'Demonstrativo',
+    slug: 'identidade-institucional-manual-basico',
+    title: 'Identidade Institucional e Manual Básico',
+    category: 'Design & Gráfica',
+    categorySlug: 'design-grafica',
     isDemo: true,
     shortDescription:
-      'Exemplo demonstrativo de website responsivo orientado à conversão e clareza editorial.',
+      'Demonstração de manual básico de marca reunindo regras de aplicação, margens e versões do logótipo.',
     description:
-      'Modelo demonstrativo concebido para mostrar como estruturamos websites institucionais rápidos, responsivos e preparados para captação de propostas comerciais.',
+      'Apresentação demonstrativa da documentação visual que apoia equipas internas e fornecedores a utilizar uma identidade de forma correcta.',
     scope: [
-      'Interface modular adaptada a dispositivos móveis.',
-      'Arquitetura orientada a SEO técnico.',
-      'Integração direta com canais de atendimento.',
+      'Versões principais e monocromáticas da marca.',
+      'Regras básicas de cor, contraste e tipografia.',
+      'Exemplos práticos de aplicação correcta.',
     ],
     outcomes: [
-      'Item demonstrativo — sem resultados comerciais declarados.',
-      'Demonstra o padrão de engenharia e design aplicado pela CJ Criativo.',
+      'Demonstração conceptual — não representa trabalho contratado.',
     ],
-    image: '/src/assets/images/service_digital_web_1798410246192.jpg',
+    image: '/src/assets/images/hero_cj_studio_1798410244518.jpg',
   },
   {
-    slug: 'conceito-portal-gestao-cliente',
-    title: 'Portal de Acompanhamento de Cliente',
-    category: 'Tecnologia',
-    categorySlug: 'tecnologia',
-    year: 'Demonstrativo',
+    slug: 'conceito-logotipo-geometrico',
+    title: 'Conceito de Logotipo Geométrico',
+    category: 'Design & Gráfica',
+    categorySlug: 'design-grafica',
     isDemo: true,
     shortDescription:
-      'Protótipo demonstrativo de área privada para gestão de pedidos, propostas e documentos.',
+      'Estudo visual demonstrativo baseado em construção geométrica limpa e elevada versatilidade.',
     description:
-      'Apresentação demonstrativa da estrutura tecnológica utilizada para oferecer acompanhamento transparente entre equipa e cliente em ambientes seguros.',
+      'Demonstração de processo criativo focado em formas simples, boa leitura em tamanhos reduzidos e adaptabilidade entre ecrãs e suportes impressos.',
     scope: [
-      'Autenticação e controlo de acesso por utilizador.',
-      'Painel de acompanhamento de pedidos e projetos.',
-      'Centralização de documentos e histórico de suporte.',
+      'Construção simbólica minimalista e equilibrada.',
+      'Validação de legibilidade em fundos claros e escuros.',
     ],
     outcomes: [
-      'Item demonstrativo — utilizado apenas para ilustração visual.',
-      'Reflete a arquitetura implementada no próprio ecossistema da CJ Criativo.',
+      'Demonstração conceptual — não atribuída a nenhuma marca existente.',
     ],
     image: '/src/assets/images/service_tech_software_1798410247101.jpg',
   },
   {
-    slug: 'conceito-automacao-operacional',
-    title: 'Infraestrutura e Suporte Técnico',
-    category: 'Informática e Suporte Técnico',
-    categorySlug: 'informatica-suporte-tecnico',
-    year: 'Demonstrativo',
+    slug: 'conceito-logotipo-tecnologico',
+    title: 'Conceito de Logotipo Tecnológico',
+    category: 'Tecnologia',
+    categorySlug: 'tecnologia',
     isDemo: true,
     shortDescription:
-      'Estudo demonstrativo de organização de redes, equipamentos e continuidade técnica.',
+      'Estudo visual demonstrativo orientado para projectos digitais, plataformas e iniciativas tecnológicas.',
     description:
-      'Exemplo demonstrativo focado na organização de infraestrutura tecnológica, redes e suporte operacional para ambientes profissionais.',
+      'Conceito demonstrativo que explora tipografia contemporânea e contraste marcado para ambientes digitais e interfaces modernas.',
     scope: [
-      'Mapeamento de redes e equipamentos.',
-      'Organização de rotinas digitais e suporte.',
-      'Boas práticas de segurança e continuidade.',
+      'Direcção visual alinhada ao sector tecnológico.',
+      'Versões adequadas a ícones, avatares e cabeçalhos web.',
     ],
     outcomes: [
-      'Item demonstrativo — aguarda publicação de casos reais aprovados.',
-      'Ilustra a capacidade técnica integrada da CJ Criativo.',
+      'Demonstração conceptual — utilizada apenas para ilustração.',
     ],
-    image: '/src/assets/images/service_automation_it_1798410246207.jpg',
+    image: '/src/assets/images/catalog_marketing_social_1798466721112.jpg',
+  },
+  {
+    slug: 'modelo-curriculo-editorial',
+    title: 'Modelo de Currículo Editorial',
+    category: 'Documentos',
+    categorySlug: 'documentos-emprego',
+    isDemo: true,
+    shortDescription:
+      'Demonstração de currículo limpo e estruturado com foco em clareza editorial e leitura rápida.',
+    description:
+      'Modelo demonstrativo concebido para ilustrar a organização de formação, experiências reais e competências sem poluição visual.',
+    scope: [
+      'Hierarquia tipográfica clara e espaçamento equilibrado.',
+      'Adequado a envio digital em PDF ou impressão.',
+    ],
+    outcomes: [
+      'Demonstração conceptual — sem dados de candidatos reais.',
+    ],
+    image: '/src/assets/images/catalog_documents_cv_1798466721765.jpg',
+  },
+  {
+    slug: 'modelo-curriculo-corporativo',
+    title: 'Modelo de Currículo Corporativo',
+    category: 'Documentos',
+    categorySlug: 'documentos-emprego',
+    isDemo: true,
+    shortDescription:
+      'Demonstração de currículo formal preparado para candidaturas empresariais e compatibilidade ATS.',
+    description:
+      'Exemplo demonstrativo focado em sobriedade, leitura directa por recrutadores e estrutura compatível com triagem digital.',
+    scope: [
+      'Secções padronizadas e objectivas.',
+      'Foco em leitura limpa sem elementos gráficos desnecessários.',
+    ],
+    outcomes: [
+      'Demonstração conceptual — sem associação a cliente real.',
+    ],
+    image: '/src/assets/images/about_institutional_cj_1798410247537.jpg',
   },
 ];
 

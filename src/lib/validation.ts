@@ -13,6 +13,23 @@ export const FIELD_LIMITS = {
   ticketMessage: { min: 5, max: 2000 },
 } as const;
 
+export const ALLOWED_ATTACHMENT_EXTENSIONS = [
+  '.pdf',
+  '.doc',
+  '.docx',
+  '.xls',
+  '.xlsx',
+  '.ppt',
+  '.pptx',
+  '.txt',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+] as const;
+
+export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024; // 10 MB
+
 export const EMAIL_REGEX = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export function sanitizeText(value: string, maxLength: number): string {
@@ -26,6 +43,28 @@ export function isValidEmailFormat(email: string): boolean {
     trimmed.length <= FIELD_LIMITS.email.max &&
     EMAIL_REGEX.test(trimmed)
   );
+}
+
+export function validateAttachmentFile(file: File): { valid: boolean; error?: string; safeName?: string } {
+  const lower = file.name.toLowerCase();
+  const ext = lower.includes('.') ? lower.slice(lower.lastIndexOf('.')) : '';
+
+  if (!(ALLOWED_ATTACHMENT_EXTENSIONS as readonly string[]).includes(ext)) {
+    return {
+      valid: false,
+      error: `Formato não permitido (${ext || 'sem extensão'}). Utilize PDF, Office, TXT ou imagem (PNG, JPG, WebP).`,
+    };
+  }
+
+  if (file.size > MAX_ATTACHMENT_BYTES) {
+    return {
+      valid: false,
+      error: 'O ficheiro excede o limite máximo de 10 MB.',
+    };
+  }
+
+  const safeName = sanitizeText(file.name.replace(/[^\w.\-\s()]/g, '_'), FIELD_LIMITS.attachmentName.max);
+  return { valid: true, safeName };
 }
 
 export function generateProposalReference(): string {

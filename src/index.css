@@ -2,8 +2,10 @@
 
 @theme {
   --color-cj-orange: #FF6A00;
+  --color-cj-orange-deep: #C94E00;
   --color-cj-orange-hover: #E05D00;
   --color-cj-black: #0B0B0B;
+  --color-cj-charcoal: #1A1A1A;
   --color-cj-surface: #141414;
   --color-cj-white: #FFFFFF;
   --color-cj-whatsapp: #25D366;
@@ -45,9 +47,42 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Recorte suave inspirado na referência visual */
+/* Degradés institucionais derivados exclusivamente da paleta oficial (#FF6A00, #0B0B0B, #FFFFFF) */
+.cj-btn-gradient {
+  background-image: linear-gradient(135deg, #FF6A00 0%, #D95500 100%);
+  transition: filter 200ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cj-btn-gradient:hover {
+  filter: brightness(0.94);
+}
+
+.cj-surface-dark-gradient {
+  background-image: linear-gradient(135deg, #0B0B0B 0%, #171717 65%, #23150C 100%);
+}
+
+.cj-surface-accent-dark {
+  background-image: linear-gradient(135deg, #121212 0%, #0B0B0B 55%, #3B1A04 100%);
+}
+
+.cj-surface-soft-gradient {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #F7F7F7 100%);
+}
+
+.cj-text-orange-gradient {
+  background-image: linear-gradient(90deg, #FF6A00 0%, #FF8B3D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cj-divider-orange {
+  background-image: linear-gradient(90deg, #FF6A00 0%, rgba(255, 106, 0, 0.25) 60%, transparent 100%);
+}
+
+/* Recorte suave para enquadramento fotográfico */
 .cj-media-frame {
-  border-radius: 1.5rem 1.5rem 1.5rem 0.5rem;
+  border-radius: 1.25rem 1.25rem 1.25rem 0.375rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

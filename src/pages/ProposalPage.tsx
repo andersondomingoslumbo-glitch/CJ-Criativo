@@ -6,10 +6,12 @@ import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { useAuth } from '../context/AuthContext';
 import { ALL_SERVICES, SERVICE_CATEGORIES } from '../lib/servicesData';
 import {
+  ALLOWED_ATTACHMENT_EXTENSIONS,
   FIELD_LIMITS,
   generateProposalReference,
   isValidEmailFormat,
   sanitizeText,
+  validateAttachmentFile,
 } from '../lib/validation';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { usePageSeo } from '../hooks/usePageSeo';
@@ -17,7 +19,7 @@ import { usePageSeo } from '../hooks/usePageSeo';
 const SERVICE_OPTIONS = [
   ...SERVICE_CATEGORIES.map((c) => c.name),
   ...ALL_SERVICES.map((s) => s.title),
-  'Solução integrada / Outro',
+  'Soluções Personalizadas',
 ];
 
 export function ProposalPage() {
@@ -43,6 +45,7 @@ export function ProposalPage() {
   const [budget, setBudget] = useState('');
   const [description, setDescription] = useState('');
   const [attachmentName, setAttachmentName] = useState('');
+  const [attachmentError, setAttachmentError] = useState('');
   const [honeypot, setHoneypot] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
@@ -63,7 +66,6 @@ export function ProposalPage() {
     setError('');
 
     if (honeypot.trim().length > 0) {
-      setConfirmationRef('CJ-REGISTADO');
       return;
     }
 
@@ -94,6 +96,10 @@ export function ProposalPage() {
     }
     if (cleanDescription.length < FIELD_LIMITS.proposalDescription.min) {
       setError('Descreva o projeto com pelo menos 10 caracteres.');
+      return;
+    }
+    if (attachmentError) {
+      setError(attachmentError);
       return;
     }
 
@@ -357,18 +363,37 @@ export function ProposalPage() {
                   <input
                     id="prop-file"
                     type="file"
+                    accept={ALLOWED_ATTACHMENT_EXTENSIONS.join(',')}
                     onChange={(e) => {
+                      setAttachmentError('');
                       const file = e.target.files?.[0];
-                      setAttachmentName(file ? file.name : '');
+                      if (!file) {
+                        setAttachmentName('');
+                        return;
+                      }
+                      const check = validateAttachmentFile(file);
+                      if (!check.valid) {
+                        setAttachmentName('');
+                        setAttachmentError(check.error || 'Ficheiro inválido.');
+                        e.target.value = '';
+                        return;
+                      }
+                      setAttachmentName(check.safeName || '');
                     }}
                     className="text-xs text-neutral-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#0B0B0B] file:text-white hover:file:bg-neutral-800"
                   />
                 </div>
-                <p className="text-xs text-neutral-500">
-                  Nesta versão o nome do ficheiro é registado como referência; o envio direto do
-                  documento poderá ser realizado posteriormente através da Área de Cliente ou
-                  WhatsApp.
-                </p>
+                {attachmentError ? (
+                  <p role="alert" className="text-xs text-red-700">
+                    {attachmentError}
+                  </p>
+                ) : (
+                  <p className="text-xs text-neutral-500">
+                    Formatos aceites: PDF, Office, TXT, PNG, JPG ou WebP (máx. 10 MB). Apenas o nome
+                    validado é registado como referência; o envio direto do ficheiro é realizado
+                    posteriormente através da Área de Cliente ou WhatsApp.
+                  </p>
+                )}
               </div>
 
               {error && (

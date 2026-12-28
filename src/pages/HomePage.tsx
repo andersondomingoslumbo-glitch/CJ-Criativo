@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Compass, FolderOpen, FileText, UserRound } from 'lucide-react';
 import { SITE_CONFIG } from '../lib/siteConfig';
-import { SERVICE_CATEGORIES } from '../lib/servicesData';
+import { getHomepageFeaturedServices } from '../lib/servicesData';
 import { DEMO_PROJECTS } from '../lib/projectsData';
 import { SafeImage } from '../components/SafeImage';
 import { usePageSeo } from '../hooks/usePageSeo';
@@ -70,8 +70,7 @@ export function HomePage() {
     path: '/',
   });
 
-  const primaryCategories = SERVICE_CATEGORIES.slice(0, 3);
-  const secondaryCategories = SERVICE_CATEGORIES.slice(3, 5);
+  const featuredServices = getHomepageFeaturedServices();
   const featuredProjects = DEMO_PROJECTS.slice(0, 3);
 
   return (
@@ -168,7 +167,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Secção 3 — Soluções em destaque */}
+      {/* Secção 3 — O que podemos criar para si? */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20 lg:pt-28 lg:pb-24">
         <div className="text-center max-w-2xl mx-auto space-y-4 mb-14 lg:mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0B0B0B]">
@@ -180,76 +179,33 @@ export function HomePage() {
           </p>
         </div>
 
-        {/* Grelha principal de 3 categorias */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {primaryCategories.map((category) => (
+        {/* Cartões com 1 serviço representativo de cada categoria (iniciando com Criação de Sites Profissionais) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {featuredServices.map((service) => (
             <article
-              key={category.slug}
+              key={service.slug}
               className="group flex flex-col bg-white rounded-2xl border border-neutral-200/80 overflow-hidden transition-shadow duration-200 hover:shadow-[0_14px_34px_rgba(11,11,11,0.06)]"
             >
               <div className="p-3 pb-0">
                 <div className="aspect-[4/3] overflow-hidden cj-media-frame bg-neutral-100">
                   <SafeImage
-                    src={category.image}
-                    alt={category.name}
+                    src={service.image}
+                    alt={service.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
               </div>
               <div className="p-6 flex flex-col flex-1">
-                <p className="text-xs font-medium text-neutral-500 tabular-nums">
-                  {category.index} · Solução integrada
-                </p>
-                <h3 className="text-xl font-bold text-[#0B0B0B] mt-2">{category.name}</h3>
+                <h3 className="text-xl font-bold text-[#0B0B0B]">{service.title}</h3>
                 <p className="text-sm text-neutral-600 leading-relaxed mt-2.5 flex-1">
-                  {category.shortDescription}
+                  {service.shortDescription}
                 </p>
                 <div className="pt-5 mt-5 border-t border-neutral-100">
                   <Link
-                    to={`/servicos?area=${category.slug}`}
+                    to={`/servicos/${service.slug}`}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B0B0B] hover:text-[#FF6A00] transition-colors"
                   >
-                    <span>Ver serviços</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Segunda linha assimétrica de 2 categorias */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-          {secondaryCategories.map((category) => (
-            <article
-              key={category.slug}
-              className="group flex flex-col sm:flex-row bg-neutral-50 rounded-2xl border border-neutral-200/80 overflow-hidden transition-shadow duration-200 hover:shadow-[0_14px_34px_rgba(11,11,11,0.06)]"
-            >
-              <div className="sm:w-2/5 p-3 sm:pr-0">
-                <div className="h-48 sm:h-full overflow-hidden rounded-xl bg-neutral-200">
-                  <SafeImage
-                    src={category.image}
-                    alt={category.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </div>
-              <div className="sm:w-3/5 p-6 flex flex-col justify-between">
-                <div>
-                  <p className="text-xs font-medium text-neutral-500 tabular-nums">
-                    {category.index} · Solução integrada
-                  </p>
-                  <h3 className="text-xl font-bold text-[#0B0B0B] mt-2">{category.name}</h3>
-                  <p className="text-sm text-neutral-600 leading-relaxed mt-2.5">
-                    {category.shortDescription}
-                  </p>
-                </div>
-                <div className="pt-5 mt-5 border-t border-neutral-200/70">
-                  <Link
-                    to={`/servicos?area=${category.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B0B0B] hover:text-[#FF6A00] transition-colors"
-                  >
-                    <span>Ver serviços</span>
+                    <span>Ver serviço</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>

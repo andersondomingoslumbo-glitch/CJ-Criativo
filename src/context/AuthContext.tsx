@@ -211,8 +211,14 @@ export function formatAuthError(error: unknown): string {
   switch (code) {
     case 'auth/popup-closed-by-user':
       return 'O início de sessão com Google foi cancelado antes de concluir.';
+    case 'auth/popup-blocked':
+      return 'A janela de autenticação Google foi bloqueada pelo navegador. Permita pop-ups para este website e tente novamente.';
+    case 'auth/unauthorized-domain':
+      return 'Este domínio ainda não está autorizado para autenticação Google. Adicione-o em Firebase Console → Authentication → Settings → Authorized domains.';
+    case 'auth/account-exists-with-different-credential':
+      return 'Já existe uma conta registada com este e-mail através de outro método de início de sessão.';
     case 'auth/operation-not-allowed':
-      return 'O início de sessão por e-mail e palavra-passe ainda não está ativado na consola do Firebase. Utilize o botão Continuar com Google ou peça ao administrador para ativar o fornecedor Email/Password.';
+      return 'Este método de autenticação ainda não está ativado na consola do Firebase (Authentication → Sign-in method).';
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
     case 'auth/user-not-found':

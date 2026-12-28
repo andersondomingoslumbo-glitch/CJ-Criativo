@@ -4,6 +4,8 @@ import { SERVICE_CATEGORIES } from '../lib/servicesData';
 import { WhatsAppIcon } from './WhatsAppButton';
 
 export function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="bg-[#0B0B0B] text-white border-t border-neutral-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
@@ -19,7 +21,7 @@ export function Footer() {
             </Link>
             <p className="text-neutral-400 text-sm leading-relaxed max-w-sm">
               Soluções criativas, digitais e tecnológicas para pessoas, profissionais,
-              empreendedores e organizações em Angola e preparados para expansão internacional.
+              empreendedores e organizações em Angola.
             </p>
             <div className="pt-1">
               <a
@@ -71,14 +73,14 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Áreas de soluções */}
+          {/* Categorias de serviços */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-sm font-semibold text-white">Soluções</h3>
+            <h3 className="text-sm font-semibold text-white">Serviços</h3>
             <ul className="space-y-2.5 text-sm text-neutral-400">
               {SERVICE_CATEGORIES.map((category) => (
                 <li key={category.slug}>
                   <Link
-                    to={`/servicos?area=${category.slug}`}
+                    to={`/servicos/categoria/${category.slug}`}
                     className="hover:text-white transition-colors"
                   >
                     {category.name}
@@ -88,7 +90,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Atendimento & Ligações oficiais */}
+          {/* Atendimento */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-sm font-semibold text-white">Atendimento</h3>
             <ul className="space-y-3 text-sm text-neutral-400">
@@ -109,12 +111,8 @@ export function Footer() {
                 <span>{SITE_CONFIG.email.display}</span>
               </li>
               <li>
-                <span className="block text-neutral-300">Redes sociais oficiais</span>
-                <span>
-                  {SITE_CONFIG.socialLinks.length > 0
-                    ? 'Aceda pelos links oficiais.'
-                    : 'Ligações oficiais em atualização.'}
-                </span>
+                <span className="block text-neutral-300">Zona de operação</span>
+                <span>{SITE_CONFIG.location.shortLabel}</span>
               </li>
             </ul>
           </div>
@@ -122,7 +120,7 @@ export function Footer() {
 
         <div className="mt-14 pt-8 border-t border-neutral-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-400">
           <p>
-            © {SITE_CONFIG.year} {SITE_CONFIG.brandName}. Todos os direitos reservados.
+            © {currentYear} {SITE_CONFIG.brandName}. Todos os direitos reservados.
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link to="/privacidade" className="hover:text-white transition-colors">

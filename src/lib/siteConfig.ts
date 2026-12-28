@@ -2,12 +2,7 @@ export const SITE_CONFIG = {
   brandName: 'CJ Criativo',
   slogan: 'Criamos soluções para si.',
   description: 'Soluções criativas, digitais e tecnológicas.',
-  year: 2027,
   market: 'Angola',
-  leadership: {
-    name: 'Andrade Lumbo',
-    role: 'CEO — CJ Criativo',
-  },
   logos: {
     lightBg: '/assets/aistudio/LOGO._da_CJ_Criativo_1_bc2257e0.png',
     darkBg: '/assets/aistudio/LOGO._da_CJ_Criativo_6_55f3dad5.png',
@@ -24,6 +19,27 @@ export const SITE_CONFIG = {
     configured: false,
     address: '',
   },
+  location: {
+    address: 'Golfe I, Kilamba Kiaxi, Rua do Balumuca, Luanda, Angola',
+    shortLabel: 'Golfe I, Kilamba Kiaxi, Luanda, Angola',
+    embedUrl:
+      'https://maps.google.com/maps?q=Golfe+I,+Kilamba+Kiaxi,+Rua+do+Balumuca,+Luanda,+Angola&t=&z=15&ie=UTF8&iwloc=&output=embed',
+    directionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=Golfe+I,+Kilamba+Kiaxi,+Rua+do+Balumuca,+Luanda,+Angola',
+    viewUrl:
+      'https://www.google.com/maps/search/?api=1&query=Golfe+I,+Kilamba+Kiaxi,+Rua+do+Balumuca,+Luanda,+Angola',
+    note: 'A CJ Criativo ainda não possui um escritório aberto ao público. Esta localização identifica a zona de operação e atendimento em Luanda. O atendimento presencial é realizado mediante combinação prévia, incluindo deslocação da equipa até ao cliente.',
+  },
+  openingHours: [
+    { day: 'Segunda-feira', hours: '08h00 às 17h00' },
+    { day: 'Terça-feira', hours: '08h00 às 17h00' },
+    { day: 'Quarta-feira', hours: '08h00 às 17h00' },
+    { day: 'Quinta-feira', hours: '08h00 às 17h00' },
+    { day: 'Sexta-feira', hours: '08h00 às 17h00' },
+    { day: 'Sábado', hours: '09h00 às 13h00' },
+    { day: 'Domingo', hours: 'Encerrado' },
+    { day: 'Feriados', hours: 'Encerrado' },
+  ],
   socialLinks: [] as { name: string; url: string }[],
   adminEmail: 'andersondomingoslumbo@gmail.com',
 } as const;

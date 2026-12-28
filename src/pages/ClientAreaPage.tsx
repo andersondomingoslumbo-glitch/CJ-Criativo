@@ -232,6 +232,9 @@ function ClientAuthPanel() {
               </svg>
               <span>Continuar com Google</span>
             </button>
+            <p className="text-xs text-neutral-500 text-center -mt-3">
+              Permite criar uma nova conta ou iniciar sessão com a sua conta Google.
+            </p>
 
             <div className="relative flex items-center py-1">
               <div className="flex-grow border-t border-neutral-200" />

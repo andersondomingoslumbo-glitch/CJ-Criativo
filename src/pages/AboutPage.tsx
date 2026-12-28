@@ -4,83 +4,89 @@ import { SITE_CONFIG } from '../lib/siteConfig';
 import { SafeImage } from '../components/SafeImage';
 import { usePageSeo } from '../hooks/usePageSeo';
 
+const IDENTITY_MEANING = [
+  { letter: 'C', meaning: 'Criatividade' },
+  { letter: 'J', meaning: 'Jovens' },
+  { letter: 'C', meaning: 'Criativo' },
+];
+
 const VALUES = [
-  {
-    number: '01',
-    title: 'Clareza e propósito',
-    description: 'Cada projeto parte de um problema real e é desenvolvido com objetivos bem definidos.',
-  },
-  {
-    number: '02',
-    title: 'Rigor técnico',
-    description: 'Valorizamos qualidade de execução, organização, segurança e sustentabilidade das soluções.',
-  },
-  {
-    number: '03',
-    title: 'Proximidade e confiança',
-    description: 'Acompanhamos os clientes com comunicação direta, transparente e focada em resultados.',
-  },
-  {
-    number: '04',
-    title: 'Inovação prática',
-    description: 'Aplicamos criatividade e tecnologia de forma útil, acessível e orientada ao crescimento.',
-  },
+  'Responsabilidade',
+  'Criatividade',
+  'Inovação',
+  'Compromisso',
+  'Qualidade',
+  'Seriedade',
+  'Orientação para o cliente',
 ];
 
 export function AboutPage() {
   usePageSeo({
     title: 'Sobre nós — CJ Criativo',
     description:
-      'Conheça a história, missão, visão e valores da CJ Criativo — uma empresa integrada de soluções criativas, digitais e tecnológicas em Angola.',
+      'Conheça a identidade, missão, visão, valores e forma de trabalhar da CJ Criativo — soluções criativas, digitais e tecnológicas em Angola.',
     path: '/sobre',
   });
 
   return (
     <div className="bg-white pt-28 md:pt-36">
-      {/* Cabeçalho institucional */}
+      {/* Quem somos */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 lg:pb-20">
         <div className="max-w-3xl space-y-5">
           <p className="text-sm font-semibold text-[#FF6A00]">Sobre nós</p>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#0B0B0B] leading-tight">
-            Uma empresa integrada de soluções criativas, digitais e tecnológicas.
+            Quem somos
           </h1>
           <p className="text-lg text-neutral-600 leading-relaxed max-w-2xl">
-            A CJ Criativo existe para apoiar pessoas, profissionais, empreendedores e organizações
-            a transformar necessidades concretas em soluções estruturadas e duradouras.
+            A CJ Criativo é uma empresa de soluções criativas, digitais e tecnológicas.
+          </p>
+          <p className="text-base text-neutral-600 leading-relaxed max-w-2xl">
+            Trabalhamos para ajudar pessoas, profissionais, empreendedores e organizações a
+            transformar necessidades e ideias em soluções práticas. Integramos criatividade,
+            tecnologia e execução para desenvolver soluções que contribuem para o crescimento e a
+            organização dos nossos clientes.
           </p>
         </div>
       </section>
 
-      {/* Imagem e origem */}
+      {/* Identidade + Imagem */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 lg:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
           <div className="lg:col-span-7">
             <div className="h-full min-h-[320px] rounded-2xl overflow-hidden bg-neutral-100">
               <SafeImage
                 src={SITE_CONFIG.aboutImage}
-                alt="Equipa CJ Criativo em sessão de planeamento estratégico"
+                alt="Equipa CJ Criativo em reunião de trabalho"
                 className="w-full h-full object-cover"
               />
             </div>
           </div>
-          <div className="lg:col-span-5 flex flex-col justify-center space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B0B0B]">
-              A nossa origem e evolução
-            </h2>
-            <p className="text-neutral-600 leading-relaxed">
-              Ao longo do seu percurso, a CJ Criativo evoluiu além da comunicação visual tradicional.
-              Percebemos que os desafios dos nossos clientes exigem uma visão integrada, onde
-              identidade, presença digital, tecnologia e organização caminham lado a lado.
-            </p>
-            <p className="text-neutral-600 leading-relaxed">
-              Hoje construímos o ecossistema digital CJ Criativo 2027 com foco em Angola e visão
-              preparada para expansão internacional — mantendo uma abordagem objetiva, moderna e
-              centrada no cliente.
-            </p>
-            <div className="pt-4 border-t border-neutral-200">
-              <p className="text-sm font-semibold text-[#0B0B0B]">{SITE_CONFIG.leadership.name}</p>
-              <p className="text-sm text-neutral-500">{SITE_CONFIG.leadership.role}</p>
+          <div className="lg:col-span-5 flex flex-col justify-center space-y-7">
+            <div className="space-y-3">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B0B0B]">
+                Identidade
+              </h2>
+              <p className="text-sm text-neutral-600 leading-relaxed">
+                O nosso nome traduz o espírito que orienta a empresa em cada projeto:
+              </p>
             </div>
+
+            <div className="divide-y divide-neutral-200 border-t border-b border-neutral-200">
+              {IDENTITY_MEANING.map((item, idx) => (
+                <div key={`${item.letter}-${idx}`} className="py-4 flex items-center gap-5">
+                  <span className="font-display text-2xl font-bold text-[#FF6A00] w-8 shrink-0">
+                    {item.letter}
+                  </span>
+                  <span className="text-base font-medium text-[#0B0B0B]">{item.meaning}</span>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-sm text-neutral-600 leading-relaxed pt-1">
+              Sob a liderança de Andrade Lumbo (CEO), a empresa evolui de forma contínua, mantendo
+              foco na responsabilidade, na qualidade de entrega e na confiança construída com cada
+              cliente.
+            </p>
           </div>
         </div>
       </section>
@@ -91,22 +97,18 @@ export function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
             <div className="space-y-4">
               <p className="text-sm font-semibold text-[#FF6A00]">Missão</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0B0B0B]">
-                Resolver necessidades reais com criatividade e tecnologia.
-              </h2>
-              <p className="text-neutral-600 leading-relaxed">
-                Ajudar pessoas, empreendedores e organizações a crescer através de soluções
-                criativas, digitais e tecnológicas bem pensadas, funcionais e acessíveis.
+              <p className="text-lg sm:text-xl font-medium text-[#0B0B0B] leading-relaxed">
+                Criar e disponibilizar soluções criativas, digitais e tecnológicas que respondam às
+                necessidades dos nossos clientes, contribuindo para o desenvolvimento de pessoas,
+                negócios e organizações.
               </p>
             </div>
             <div className="space-y-4">
               <p className="text-sm font-semibold text-[#FF6A00]">Visão</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0B0B0B]">
-                Ser referência em soluções integradas em Angola.
-              </h2>
-              <p className="text-neutral-600 leading-relaxed">
-                Consolidar a CJ Criativo como parceiro tecnológico e criativo de confiança no
-                mercado angolano, com padrões de qualidade preparados para atuar além-fronteiras.
+              <p className="text-lg sm:text-xl font-medium text-[#0B0B0B] leading-relaxed">
+                Ser uma referência em soluções criativas, digitais e tecnológicas em Angola,
+                reconhecida pela qualidade, responsabilidade, inovação e capacidade de transformar
+                ideias em resultados.
               </p>
             </div>
           </div>
@@ -115,36 +117,39 @@ export function AboutPage() {
 
       {/* Valores */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-        <div className="max-w-xl space-y-3 mb-14">
-          <p className="text-sm font-semibold text-[#FF6A00]">Valores</p>
-          <h2 className="text-3xl font-bold tracking-tight text-[#0B0B0B]">
-            Princípios que orientam cada decisão
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {VALUES.map((value) => (
-            <div key={value.number} className="pt-6 border-t-2 border-neutral-200 space-y-3">
-              <span className="font-mono text-sm font-semibold text-[#FF6A00] tabular-nums">
-                {value.number}
-              </span>
-              <h3 className="text-lg font-bold text-[#0B0B0B]">{value.title}</h3>
-              <p className="text-sm text-neutral-600 leading-relaxed">{value.description}</p>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="lg:col-span-5 space-y-4">
+            <p className="text-sm font-semibold text-[#FF6A00]">Valores</p>
+            <h2 className="text-3xl font-bold tracking-tight text-[#0B0B0B]">
+              Os princípios que orientam o nosso trabalho
+            </h2>
+          </div>
+          <div className="lg:col-span-7">
+            <ul className="divide-y divide-neutral-200 border-t border-b border-neutral-200">
+              {VALUES.map((value, idx) => (
+                <li key={value} className="py-4 flex items-center gap-4">
+                  <span className="font-mono text-xs font-semibold text-[#FF6A00] tabular-nums w-6">
+                    0{idx + 1}
+                  </span>
+                  <span className="text-base font-medium text-[#0B0B0B]">{value}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* Compromisso e abordagem */}
+      {/* Como trabalhamos */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
         <div className="bg-[#0B0B0B] text-white rounded-3xl px-8 py-14 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
           <div className="max-w-2xl space-y-4">
-            <h2 className="text-3xl font-bold tracking-tight">
-              Compromisso com a evolução do seu projeto
+            <p className="text-sm font-semibold text-[#FF6A00]">Como trabalhamos</p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+              A CJ procura compreender cada necessidade antes de apresentar uma solução.
             </h2>
             <p className="text-neutral-300 leading-relaxed">
-              Ouvimos antes de propor, estruturamos antes de executar e acompanhamos após a
-              entrega. Descubra como podemos apoiar a sua organização.
+              O nosso compromisso é trabalhar com responsabilidade, procurar soluções adequadas e
+              entregar serviços com qualidade.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4 shrink-0">
@@ -152,7 +157,7 @@ export function AboutPage() {
               to="/servicos"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#FF6A00] text-white text-sm font-semibold hover:bg-[#E05D00] transition-colors whitespace-nowrap"
             >
-              <span>Ver soluções</span>
+              <span>Ver serviços</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link

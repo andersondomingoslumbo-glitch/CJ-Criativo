@@ -18,7 +18,7 @@ export function ServicesPage() {
   usePageSeo({
     title: 'Serviços — CJ Criativo',
     description:
-      'Explore as soluções integradas da CJ Criativo em Design e Comunicação, CJ Digital, CJ Tech, CJ Automation e CJ IT Solutions.',
+      'Explore os serviços da CJ Criativo organizados em Tecnologia, Design e Gráfica, Marketing Digital, Documentos e Emprego, Viagens e Reservas, e Informática e Suporte Técnico.',
     path: '/servicos',
   });
 
@@ -42,11 +42,11 @@ export function ServicesPage() {
         <div className="max-w-3xl space-y-5">
           <p className="text-sm font-semibold text-[#FF6A00]">Serviços</p>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#0B0B0B] leading-tight">
-            Soluções organizadas para responder ao seu desafio.
+            Soluções organizadas por categoria.
           </h1>
           <p className="text-lg text-neutral-600 leading-relaxed max-w-2xl">
-            Atuamos de forma modular e integrada. Escolha uma área de solução para conhecer os
-            serviços disponíveis e solicitar uma proposta ajustada.
+            Selecione uma categoria para explorar as subcategorias e os serviços disponíveis, ou
+            aceda diretamente à página individual de cada solução.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export function ServicesPage() {
                 : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
             }`}
           >
-            Todas as áreas
+            Todas as categorias
           </button>
           {SERVICE_CATEGORIES.map((category) => (
             <button
@@ -86,7 +86,7 @@ export function ServicesPage() {
           <div key={category.slug} className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               <div className="lg:col-span-5">
-                <div className="h-full min-h-[260px] rounded-2xl overflow-hidden bg-neutral-100">
+                <div className="h-full min-h-[250px] rounded-2xl overflow-hidden bg-neutral-100">
                   <SafeImage
                     src={category.image}
                     alt={category.name}
@@ -95,9 +95,6 @@ export function ServicesPage() {
                 </div>
               </div>
               <div className="lg:col-span-7 flex flex-col justify-center space-y-4">
-                <p className="font-mono text-xs font-semibold text-[#FF6A00] tabular-nums">
-                  {category.index} · Área de solução
-                </p>
                 <h2 className="text-3xl font-bold tracking-tight text-[#0B0B0B]">
                   {category.name}
                 </h2>
@@ -105,37 +102,46 @@ export function ServicesPage() {
                   {category.description}
                 </p>
                 <p className="text-sm text-neutral-500">
-                  Orçamentos sob consulta · Tabela comercial 2027 em definição.
+                  {category.subcategories.join(' · ')}
                 </p>
+                <div className="pt-1">
+                  <Link
+                    to={`/servicos/categoria/${category.slug}`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#FF6A00] hover:text-[#E05D00] transition-colors"
+                  >
+                    <span>Abrir página da categoria</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {category.services.map((service) => (
                 <article
                   key={service.slug}
-                  className="p-7 rounded-2xl bg-neutral-50 border border-neutral-200/80 flex flex-col justify-between gap-6"
+                  className="p-6 rounded-2xl bg-neutral-50 border border-neutral-200/80 flex flex-col justify-between gap-6"
                 >
-                  <div className="space-y-3">
-                    <h3 className="text-xl font-bold text-[#0B0B0B]">{service.title}</h3>
+                  <div className="space-y-2.5">
+                    <p className="text-xs text-neutral-500">{service.subcategory}</p>
+                    <h3 className="text-lg font-bold text-[#0B0B0B]">{service.title}</h3>
                     <p className="text-sm text-neutral-600 leading-relaxed">
                       {service.shortDescription}
                     </p>
-                    <p className="text-xs text-neutral-500 pt-1">{service.pricingNote}</p>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-neutral-200/70">
                     <Link
                       to={`/servicos/${service.slug}`}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B0B0B] hover:text-[#FF6A00] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B0B0B] hover:text-[#FF6A00] transition-colors"
                     >
-                      <span>Ver detalhes do serviço</span>
+                      <span>Ver serviço</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                     <Link
                       to={`/solicitar-proposta?servico=${encodeURIComponent(service.title)}`}
                       className="text-sm font-semibold text-[#FF6A00] hover:text-[#E05D00] transition-colors"
                     >
-                      Solicitar proposta
+                      Solicitar
                     </Link>
                   </div>
                 </article>

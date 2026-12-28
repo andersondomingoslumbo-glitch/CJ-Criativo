@@ -15,7 +15,7 @@ export function ServiceDetailPage() {
     title: service ? `${service.title} — CJ Criativo` : 'Serviço não encontrado — CJ Criativo',
     description: service
       ? service.shortDescription
-      : 'Conheça as soluções criativas, digitais e tecnológicas da CJ Criativo.',
+      : 'Conheça os serviços da CJ Criativo.',
     path: `/servicos/${slug}`,
   });
 
@@ -40,18 +40,27 @@ export function ServiceDetailPage() {
   return (
     <div className="bg-white pt-28 md:pt-36 pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Link
-          to="/servicos"
-          className="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 hover:text-[#0B0B0B] transition-colors mb-8"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Voltar aos serviços
-        </Link>
+        <div className="flex flex-wrap items-center gap-2 text-sm text-neutral-500 mb-8">
+          <Link to="/servicos" className="hover:text-[#0B0B0B] transition-colors">
+            Serviços
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            to={`/servicos/categoria/${service.categorySlug}`}
+            className="hover:text-[#0B0B0B] transition-colors"
+          >
+            {service.categoryName}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-[#0B0B0B] font-medium">{service.title}</span>
+        </div>
 
         {/* Cabeçalho do serviço */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch pb-16 border-b border-neutral-200">
           <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
-            <p className="text-sm font-semibold text-[#FF6A00]">{service.categoryName}</p>
+            <p className="text-sm font-semibold text-[#FF6A00]">
+              {service.categoryName} · {service.subcategory}
+            </p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B0B0B] leading-tight">
               {service.title}
             </h1>
@@ -68,7 +77,7 @@ export function ServiceDetailPage() {
                 to={`/solicitar-proposta?servico=${encodeURIComponent(service.title)}`}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#FF6A00] text-white text-sm font-semibold hover:bg-[#E05D00] transition-colors whitespace-nowrap"
               >
-                <span>Solicitar proposta</span>
+                <span>Solicitar serviço</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <WhatsAppButton
@@ -133,11 +142,10 @@ export function ServiceDetailPage() {
         {/* Pacotes e FAQs */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-16">
           <div className="lg:col-span-5 space-y-4">
-            <h2 className="text-2xl font-bold text-[#0B0B0B]">Pacotes e investimento</h2>
+            <h2 className="text-2xl font-bold text-[#0B0B0B]">Pacotes e orçamento</h2>
             <p className="text-sm text-neutral-600 leading-relaxed">
-              Os pacotes e tabelas de preços de 2027 encontram-se em definição separada. Cada
-              proposta é elaborada de forma transparente após compreendermos o âmbito exato do seu
-              projeto.
+              Os valores e eventuais pacotes são apresentados de forma transparente mediante
+              análise do pedido e definição exata do âmbito pretendido.
             </p>
             <Link
               to={`/solicitar-proposta?servico=${encodeURIComponent(service.title)}`}

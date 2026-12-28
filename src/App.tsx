@@ -5,6 +5,7 @@ import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { CategoryPage } from './pages/CategoryPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
@@ -41,6 +42,7 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/sobre" element={<AboutPage />} />
               <Route path="/servicos" element={<ServicesPage />} />
+              <Route path="/servicos/categoria/:slug" element={<CategoryPage />} />
               <Route path="/servicos/:slug" element={<ServiceDetailPage />} />
               <Route path="/projetos" element={<ProjectsPage />} />
               <Route path="/projetos/:slug" element={<ProjectDetailPage />} />

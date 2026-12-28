@@ -24,7 +24,7 @@ export function LegalPage({ type }: { type: 'privacidade' | 'termos' }) {
             {isPrivacy ? 'Política de privacidade' : 'Termos de utilização'}
           </h1>
           <p className="text-sm text-neutral-500">
-            Última atualização institucional: {SITE_CONFIG.year} · {SITE_CONFIG.brandName}
+            {SITE_CONFIG.brandName} · Documentação institucional atualizada
           </p>
         </div>
 

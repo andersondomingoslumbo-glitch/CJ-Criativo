@@ -16,11 +16,12 @@ export const DEMO_PROJECTS: ProjectItem[] = [
   {
     slug: 'conceito-identidade-corporativa',
     title: 'Sistema de Identidade Corporativa',
-    category: 'Design e Comunicação',
-    categorySlug: 'design-comunicacao',
-    year: '2027',
+    category: 'Design e Gráfica',
+    categorySlug: 'design-grafica',
+    year: 'Demonstrativo',
     isDemo: true,
-    shortDescription: 'Conceito demonstrativo de arquitetura de marca, papelaria executiva e manual visual.',
+    shortDescription:
+      'Conceito demonstrativo de arquitetura de marca, papelaria executiva e manual visual.',
     description:
       'Este estudo demonstrativo ilustra a abordagem da CJ Criativo na construção de sistemas de identidade visual preparados para aplicação consistente em suportes físicos e digitais.',
     scope: [
@@ -37,11 +38,12 @@ export const DEMO_PROJECTS: ProjectItem[] = [
   {
     slug: 'conceito-plataforma-institucional',
     title: 'Plataforma Web Institucional',
-    category: 'CJ Digital',
-    categorySlug: 'cj-digital',
-    year: '2027',
+    category: 'Tecnologia',
+    categorySlug: 'tecnologia',
+    year: 'Demonstrativo',
     isDemo: true,
-    shortDescription: 'Exemplo demonstrativo de website responsivo orientado à conversão e clareza editorial.',
+    shortDescription:
+      'Exemplo demonstrativo de website responsivo orientado à conversão e clareza editorial.',
     description:
       'Modelo demonstrativo concebido para mostrar como estruturamos websites institucionais rápidos, responsivos e preparados para captação de propostas comerciais.',
     scope: [
@@ -51,18 +53,19 @@ export const DEMO_PROJECTS: ProjectItem[] = [
     ],
     outcomes: [
       'Item demonstrativo — sem resultados comerciais declarados.',
-      'Demonstra o padrão de engenharia e design aplicado pela CJ Digital.',
+      'Demonstra o padrão de engenharia e design aplicado pela CJ Criativo.',
     ],
     image: '/src/assets/images/service_digital_web_1798410246192.jpg',
   },
   {
     slug: 'conceito-portal-gestao-cliente',
     title: 'Portal de Acompanhamento de Cliente',
-    category: 'CJ Tech',
-    categorySlug: 'cj-tech',
-    year: '2027',
+    category: 'Tecnologia',
+    categorySlug: 'tecnologia',
+    year: 'Demonstrativo',
     isDemo: true,
-    shortDescription: 'Protótipo demonstrativo de área privada para gestão de pedidos, propostas e documentos.',
+    shortDescription:
+      'Protótipo demonstrativo de área privada para gestão de pedidos, propostas e documentos.',
     description:
       'Apresentação demonstrativa da estrutura tecnológica utilizada para oferecer acompanhamento transparente entre equipa e cliente em ambientes seguros.',
     scope: [
@@ -78,17 +81,18 @@ export const DEMO_PROJECTS: ProjectItem[] = [
   },
   {
     slug: 'conceito-automacao-operacional',
-    title: 'Arquitetura de Automação e TI',
-    category: 'CJ Automation',
-    categorySlug: 'cj-automation',
-    year: '2027',
+    title: 'Infraestrutura e Suporte Técnico',
+    category: 'Informática e Suporte Técnico',
+    categorySlug: 'informatica-suporte-tecnico',
+    year: 'Demonstrativo',
     isDemo: true,
-    shortDescription: 'Estudo demonstrativo de organização de fluxos digitais e continuidade técnica.',
+    shortDescription:
+      'Estudo demonstrativo de organização de redes, equipamentos e continuidade técnica.',
     description:
-      'Exemplo demonstrativo focado em ligar formulários, atendimento e processos internos com estabilidade técnica e rastreabilidade operacional.',
+      'Exemplo demonstrativo focado na organização de infraestrutura tecnológica, redes e suporte operacional para ambientes profissionais.',
     scope: [
-      'Mapeamento de integrações entre sistemas.',
-      'Organização de rotinas digitais e notificações.',
+      'Mapeamento de redes e equipamentos.',
+      'Organização de rotinas digitais e suporte.',
       'Boas práticas de segurança e continuidade.',
     ],
     outcomes: [

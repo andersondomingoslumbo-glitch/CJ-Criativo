@@ -48,9 +48,9 @@ export function WhatsAppButton({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-lg border border-[#25D366] text-[#0B0B0B] text-sm font-semibold hover:bg-[#25D366] hover:text-white transition-colors whitespace-nowrap shrink-0 ${className}`}
+        className={`group inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-lg border border-[#25D366] text-[#0B0B0B] text-sm font-semibold hover:bg-[#25D366] hover:text-white transition-colors whitespace-nowrap shrink-0 ${className}`}
       >
-        <WhatsAppIcon className="w-4.5 h-4.5 text-[#25D366] group-hover:text-white" />
+        <WhatsAppIcon className="w-4.5 h-4.5 text-[#25D366] group-hover:text-white transition-colors" />
         <span>{label}</span>
       </a>
     );

@@ -11,6 +11,14 @@ export const SITE_CONFIG = {
   description: 'Soluções criativas, digitais e tecnológicas.',
   copyrightYear: 2027,
   market: 'Angola',
+  location: {
+    city: 'Luanda',
+    country: 'Angola',
+    display: 'Luanda, Angola',
+    note: 'Atendimento digital e reuniões presenciais mediante agendamento.',
+    officeDisclaimer:
+      'Actualmente, a empresa não dispõe de escritório físico aberto ao público.',
+  },
   logos: {
     lightBg: '/assets/aistudio/LOGO._da_CJ_Criativo_1_bc2257e0.png',
     darkBg: '/assets/aistudio/LOGO._da_CJ_Criativo_6_55f3dad5.png',
@@ -28,7 +36,7 @@ export const SITE_CONFIG = {
     configured: true,
   },
   attendanceNote:
-    'A CJ Criativo presta atendimento digital e realiza reuniões presenciais mediante agendamento.',
+    'A CJ Criativo presta atendimento digital e disponibiliza reuniões presenciais mediante agendamento. Actualmente, a empresa não dispõe de escritório físico aberto ao público.',
   openingHours: [
     { day: 'Segunda-feira', hours: '08h00 às 17h00' },
     { day: 'Terça-feira', hours: '08h00 às 17h00' },

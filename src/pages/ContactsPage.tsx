@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import { CheckCircle2, Mail, Clock, ExternalLink } from 'lucide-react';
+import { CalendarCheck, CheckCircle2, Clock, ExternalLink, Globe, Mail, MapPin } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { SITE_CONFIG } from '../lib/siteConfig';
 import { FIELD_LIMITS, isValidEmailFormat, sanitizeText } from '../lib/validation';
@@ -12,7 +13,7 @@ export function ContactsPage() {
   usePageSeo({
     title: 'Contactos — CJ Criativo',
     description:
-      'Contacte a CJ Criativo através do WhatsApp (+244 945 351 717), email oficial cjcriativo4@gmail.com, Facebook, YouTube ou formulário de contacto.',
+      'Contacte a CJ Criativo em Luanda, Angola através do WhatsApp (+244 945 351 717), email cjcriativo4@gmail.com, Facebook, YouTube ou formulário de contacto.',
     path: '/contactos',
   });
 
@@ -21,6 +22,7 @@ export function ContactsPage() {
   const [phone, setPhone] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [consent, setConsent] = useState(false);
   const [websiteHoneypot, setWebsiteHoneypot] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
@@ -46,7 +48,7 @@ export function ContactsPage() {
       return;
     }
     if (!isValidEmailFormat(cleanEmail)) {
-      setError('Indique um endereço de e-mail válido.');
+      setError('Indique um endereço de email válido.');
       return;
     }
     if (cleanPhone.length < FIELD_LIMITS.phone.min) {
@@ -59,6 +61,10 @@ export function ContactsPage() {
     }
     if (cleanMessage.length < FIELD_LIMITS.message.min) {
       setError('Escreva a sua mensagem com pelo menos 10 caracteres.');
+      return;
+    }
+    if (!consent) {
+      setError('Confirme o consentimento para tratamento dos dados antes de enviar.');
       return;
     }
 
@@ -79,12 +85,13 @@ export function ContactsPage() {
       setPhone('');
       setSubject('');
       setMessage('');
+      setConsent(false);
     } catch (err) {
       try {
         handleFirestoreError(err, OperationType.CREATE, 'contact_messages');
       } catch {
         setError(
-          'Não foi possível enviar a sua mensagem neste momento. Verifique a ligação ou fale connosco diretamente pelo WhatsApp.'
+          'Não foi possível enviar a sua mensagem neste momento. Verifique a ligação ou fale connosco directamente pelo WhatsApp.'
         );
       }
     } finally {
@@ -94,8 +101,9 @@ export function ContactsPage() {
 
   return (
     <div className="bg-white pt-28 md:pt-36 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl space-y-5 mb-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+        {/* Cabeçalho */}
+        <div className="max-w-3xl space-y-5">
           <p className="text-sm font-semibold text-[#FF6A00]">Contactos</p>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#0B0B0B] leading-tight">
             Fale connosco.
@@ -105,17 +113,21 @@ export function ContactsPage() {
           </p>
         </div>
 
+        {/* Canais e Formulário */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Canais oficiais */}
           <div className="lg:col-span-5 space-y-8">
             <div className="p-7 rounded-2xl bg-neutral-50 border border-neutral-200/80 space-y-5">
-              <h2 className="text-xl font-bold text-[#0B0B0B]">Atendimento directo</h2>
-              <p className="text-sm text-neutral-600 leading-relaxed">
-                Fale com a equipa através do WhatsApp oficial ou envie uma mensagem por email.
-              </p>
+              <div className="space-y-1.5">
+                <h2 className="text-xl font-bold text-[#0B0B0B]">Atendimento directo</h2>
+                <p className="text-sm text-neutral-600 leading-relaxed">
+                  WhatsApp oficial <span className="tabular-nums font-medium text-[#0B0B0B]">{SITE_CONFIG.whatsapp.display}</span>{' '}
+                  ou email <span className="font-medium text-[#0B0B0B]">{SITE_CONFIG.email.display}</span>.
+                </p>
+              </div>
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 pt-1">
                 <WhatsAppButton
-                  label={`WhatsApp · ${SITE_CONFIG.whatsapp.display}`}
+                  label="Falar pelo WhatsApp"
                   message="Olá CJ Criativo, gostaria de falar com a equipa sobre uma necessidade."
                   className="w-full"
                 />
@@ -124,14 +136,14 @@ export function ContactsPage() {
                   className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-white border border-neutral-300 text-[#0B0B0B] text-sm font-semibold hover:border-[#0B0B0B] transition-colors whitespace-nowrap"
                 >
                   <Mail className="w-4 h-4 text-[#0B0B0B]" />
-                  <span>{SITE_CONFIG.email.display}</span>
+                  <span>Enviar email</span>
                 </a>
               </div>
             </div>
 
             <div className="divide-y divide-neutral-200 border-t border-b border-neutral-200 text-sm">
               <div className="py-5 space-y-3">
-                <h3 className="font-semibold text-[#0B0B0B]">Canais sociais oficiais</h3>
+                <h3 className="font-semibold text-[#0B0B0B]">Redes sociais oficiais</h3>
                 <div className="flex flex-col gap-2.5">
                   {SITE_CONFIG.socialLinks.map((social) => (
                     <a
@@ -208,7 +220,7 @@ export function ContactsPage() {
                     </button>
                     <WhatsAppButton
                       variant="outline"
-                      label="Reforçar no WhatsApp"
+                      label="Falar pelo WhatsApp"
                       message="Olá CJ Criativo, acabei de enviar uma mensagem através do website."
                     />
                   </div>
@@ -238,7 +250,7 @@ export function ContactsPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="space-y-1.5">
                       <label htmlFor="contact-name" className="text-sm font-medium text-[#0B0B0B]">
-                        Nome completo
+                        Nome completo *
                       </label>
                       <input
                         id="contact-name"
@@ -253,7 +265,7 @@ export function ContactsPage() {
                     </div>
                     <div className="space-y-1.5">
                       <label htmlFor="contact-email" className="text-sm font-medium text-[#0B0B0B]">
-                        E-mail
+                        Email *
                       </label>
                       <input
                         id="contact-email"
@@ -271,7 +283,7 @@ export function ContactsPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="space-y-1.5">
                       <label htmlFor="contact-phone" className="text-sm font-medium text-[#0B0B0B]">
-                        Número de telefone
+                        Número de telefone/WhatsApp *
                       </label>
                       <input
                         id="contact-phone"
@@ -286,7 +298,7 @@ export function ContactsPage() {
                     </div>
                     <div className="space-y-1.5">
                       <label htmlFor="contact-subject" className="text-sm font-medium text-[#0B0B0B]">
-                        Assunto
+                        Assunto *
                       </label>
                       <input
                         id="contact-subject"
@@ -303,7 +315,7 @@ export function ContactsPage() {
 
                   <div className="space-y-1.5">
                     <label htmlFor="contact-message" className="text-sm font-medium text-[#0B0B0B]">
-                      Mensagem
+                      Mensagem *
                     </label>
                     <textarea
                       id="contact-message"
@@ -317,6 +329,26 @@ export function ContactsPage() {
                     />
                   </div>
 
+                  <label className="flex items-start gap-3 text-sm text-neutral-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      className="mt-1 w-4 h-4 accent-[#FF6A00] shrink-0"
+                    />
+                    <span>
+                      Autorizo o tratamento dos dados submetidos apenas para resposta a este
+                      contacto, conforme a{' '}
+                      <Link
+                        to="/privacidade"
+                        className="text-[#FF6A00] font-semibold hover:underline"
+                      >
+                        Política de Privacidade
+                      </Link>
+                      . *
+                    </span>
+                  </label>
+
                   {error && (
                     <p
                       role="alert"
@@ -326,18 +358,89 @@ export function ContactsPage() {
                     </p>
                   )}
 
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="cj-btn-gradient w-full sm:w-auto px-8 py-3.5 rounded-lg text-white text-sm font-semibold disabled:opacity-60"
-                  >
-                    {submitting ? 'A enviar mensagem...' : 'Enviar mensagem'}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-4 pt-1">
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="cj-btn-gradient w-full sm:w-auto px-8 py-3.5 rounded-lg text-white text-sm font-semibold disabled:opacity-60"
+                    >
+                      {submitting ? 'A enviar mensagem...' : 'Enviar mensagem'}
+                    </button>
+                    <WhatsAppButton
+                      variant="outline"
+                      label="Falar pelo WhatsApp"
+                      message="Olá CJ Criativo, prefiro iniciar o contacto através do WhatsApp."
+                      className="w-full sm:w-auto"
+                    />
+                  </div>
                 </form>
               )}
             </div>
           </div>
         </div>
+
+        {/* Secção Localização e Atendimento (sem endereço físico ou coordenadas) */}
+        <section
+          aria-labelledby="localizacao-atendimento-titulo"
+          className="cj-surface-dark-gradient text-white rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
+        >
+          <div className="lg:col-span-7 p-8 sm:p-12 lg:p-14 space-y-6">
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-[#FF6A00]">Localização e atendimento</p>
+              <h2
+                id="localizacao-atendimento-titulo"
+                className="text-3xl sm:text-4xl font-bold tracking-tight text-white"
+              >
+                {SITE_CONFIG.location.display}
+              </h2>
+            </div>
+            <p className="text-base text-neutral-300 leading-relaxed max-w-2xl">
+              {SITE_CONFIG.location.note} {SITE_CONFIG.location.officeDisclaimer}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+              <div className="space-y-2 border-t border-neutral-800 pt-4">
+                <div className="flex items-center gap-2 text-white font-semibold text-sm">
+                  <Globe className="w-4 h-4 text-[#FF6A00] shrink-0" />
+                  <span>Atendimento digital</span>
+                </div>
+                <p className="text-sm text-neutral-400 leading-relaxed">
+                  Contacto rápido por WhatsApp, email e acompanhamento através da Área de Cliente.
+                </p>
+              </div>
+              <div className="space-y-2 border-t border-neutral-800 pt-4">
+                <div className="flex items-center gap-2 text-white font-semibold text-sm">
+                  <CalendarCheck className="w-4 h-4 text-[#FF6A00] shrink-0" />
+                  <span>Reuniões presenciais</span>
+                </div>
+                <p className="text-sm text-neutral-400 leading-relaxed">
+                  Disponibilizadas exclusivamente mediante agendamento prévio na região de Luanda.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 relative min-h-[260px] flex flex-col items-center justify-center p-10 text-center border-t lg:border-t-0 lg:border-l border-neutral-800/80">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(255,106,0,0.22),transparent_65%)] pointer-events-none"
+            />
+            <div className="relative space-y-4">
+              <div className="w-16 h-16 rounded-2xl bg-[#FF6A00]/15 border border-[#FF6A00]/40 flex items-center justify-center mx-auto">
+                <MapPin className="w-8 h-8 text-[#FF6A00]" />
+              </div>
+              <div className="space-y-1">
+                <p className="text-2xl font-bold text-white">{SITE_CONFIG.location.city}</p>
+                <p className="text-sm font-medium text-neutral-300">
+                  {SITE_CONFIG.location.country}
+                </p>
+              </div>
+              <p className="text-xs text-neutral-400 max-w-xs leading-relaxed">
+                Área geográfica geral de referência. Sem morada comercial ou atendimento presencial
+                sem agendamento.
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

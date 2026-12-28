@@ -13,6 +13,7 @@ import { ContactsPage } from './pages/ContactsPage';
 import { ProposalPage } from './pages/ProposalPage';
 import { CustomSolutionsPage } from './pages/CustomSolutionsPage';
 import { ClientAreaPage } from './pages/ClientAreaPage';
+import { AdminPage } from './pages/AdminPage';
 import { LegalPage } from './pages/LegalPage';
 
 function NotFoundPage() {
@@ -51,6 +52,7 @@ export default function App() {
               <Route path="/solicitar-proposta" element={<ProposalPage />} />
               <Route path="/solucoes-personalizadas" element={<CustomSolutionsPage />} />
               <Route path="/area-cliente" element={<ClientAreaPage />} />
+              <Route path="/admin" element={<AdminPage />} />
               <Route path="/privacidade" element={<LegalPage type="privacidade" />} />
               <Route path="/termos" element={<LegalPage type="termos" />} />
               <Route path="/cookies" element={<LegalPage type="cookies" />} />

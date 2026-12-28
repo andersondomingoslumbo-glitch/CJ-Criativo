@@ -37,6 +37,7 @@ interface ClientProposalDoc {
   service: string;
   description: string;
   budget: string;
+  attachmentName?: string;
   status: string;
   adminNote: string;
   createdAt?: { toDate?: () => Date };
@@ -403,6 +404,7 @@ export function ClientAreaPage() {
     title: 'Área de Cliente — CJ Criativo',
     description: 'Painel privado para acompanhamento de pedidos, propostas, projetos e suporte CJ Criativo.',
     path: '/area-cliente',
+    noIndex: true,
   });
 
   const { user, profile, authReady, isAdmin, signOut, updateClientProfile } = useAuth();
@@ -432,6 +434,8 @@ export function ClientAreaPage() {
   const [profileCompany, setProfileCompany] = useState('');
   const [profilePhone, setProfilePhone] = useState('');
   const [profileSaved, setProfileSaved] = useState('');
+  const [profileError, setProfileError] = useState('');
+  const [ticketError, setTicketError] = useState('');
 
   useEffect(() => {
     if (profile) {
@@ -508,15 +512,21 @@ export function ClientAreaPage() {
   }, [authReady, user, loadClientData]);
 
   const handleMarkNotificationRead = async (notifId: string) => {
+    setDataError('');
     try {
       await updateDoc(doc(db, 'client_notifications', notifId), { read: true });
       setNotifications((prev) => prev.map((n) => (n.id === notifId ? { ...n, read: true } : n)));
     } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, `client_notifications/${notifId}`);
+      try {
+        handleFirestoreError(err, OperationType.UPDATE, `client_notifications/${notifId}`);
+      } catch {
+        setDataError('Não foi possível marcar a notificação como lida.');
+      }
     }
   };
 
   const handleCancelProposal = async (proposalId: string) => {
+    setDataError('');
     try {
       await updateDoc(doc(db, 'proposals', proposalId), {
         status: 'cancelado',
@@ -526,7 +536,11 @@ export function ClientAreaPage() {
         prev.map((p) => (p.id === proposalId ? { ...p, status: 'cancelado' } : p))
       );
     } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, `proposals/${proposalId}`);
+      try {
+        handleFirestoreError(err, OperationType.UPDATE, `proposals/${proposalId}`);
+      } catch {
+        setDataError('Não foi possível cancelar o pedido neste momento.');
+      }
     }
   };
 
@@ -534,13 +548,13 @@ export function ClientAreaPage() {
     e.preventDefault();
     if (!user) return;
     setTicketSuccess('');
-    setDataError('');
+    setTicketError('');
 
     const cleanSubject = sanitizeText(ticketSubject, FIELD_LIMITS.ticketSubject.max);
     const cleanMessage = sanitizeText(ticketMessage, FIELD_LIMITS.ticketMessage.max);
 
     if (cleanSubject.length < FIELD_LIMITS.ticketSubject.min || cleanMessage.length < FIELD_LIMITS.ticketMessage.min) {
-      setDataError('Preencha o assunto e a mensagem do pedido de suporte.');
+      setTicketError('Preencha o assunto e a mensagem do pedido de suporte.');
       return;
     }
 
@@ -570,7 +584,11 @@ export function ClientAreaPage() {
       setTicketMessage('');
       setTicketSuccess('Pedido de suporte registado com sucesso.');
     } catch (err) {
-      handleFirestoreError(err, OperationType.CREATE, 'support_tickets');
+      try {
+        handleFirestoreError(err, OperationType.CREATE, 'support_tickets');
+      } catch {
+        setTicketError('Não foi possível registar o pedido de suporte neste momento.');
+      }
     } finally {
       setTicketSaving(false);
     }
@@ -579,12 +597,17 @@ export function ClientAreaPage() {
   const handleSaveProfile = async (e: FormEvent) => {
     e.preventDefault();
     setProfileSaved('');
-    await updateClientProfile({
-      name: profileName,
-      company: profileCompany,
-      phone: profilePhone,
-    });
-    setProfileSaved('Dados da conta atualizados com sucesso.');
+    setProfileError('');
+    try {
+      await updateClientProfile({
+        name: profileName,
+        company: profileCompany,
+        phone: profilePhone,
+      });
+      setProfileSaved('Dados da conta atualizados com sucesso.');
+    } catch {
+      setProfileError('Não foi possível guardar as alterações da sua conta.');
+    }
   };
 
   const handleAdminProposalStatus = async (proposalId: string, status: string) => {
@@ -812,6 +835,11 @@ export function ClientAreaPage() {
                     {p.budget && (
                       <p className="text-xs text-neutral-500">Orçamento indicado: {p.budget}</p>
                     )}
+                    {p.attachmentName && (
+                      <p className="text-xs text-neutral-500">
+                        Ficheiro de referência: {p.attachmentName}
+                      </p>
+                    )}
                     {p.adminNote && (
                       <div className="mt-2 p-3.5 rounded-lg bg-neutral-50 border border-neutral-200 text-sm text-neutral-700">
                         <span className="font-semibold text-[#0B0B0B]">Nota da CJ Criativo: </span>
@@ -892,15 +920,19 @@ export function ClientAreaPage() {
                         {docItem.docType} {docItem.note ? `· ${docItem.note}` : ''}
                       </p>
                     </div>
-                    <a
-                      href={docItem.fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF6A00] hover:underline"
-                    >
-                      <span>Abrir documento</span>
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
+                    {docItem.fileUrl.startsWith('https://') ? (
+                      <a
+                        href={docItem.fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FF6A00] hover:underline"
+                      >
+                        <span>Abrir documento</span>
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    ) : (
+                      <span className="text-xs text-neutral-400">Ligação indisponível</span>
+                    )}
                   </div>
                 ))}
               </div>
@@ -971,6 +1003,11 @@ export function ClientAreaPage() {
                     className="w-full px-4 py-2.5 rounded-lg border border-neutral-300 text-sm focus:border-[#0B0B0B] focus:outline-none resize-y"
                   />
                 </div>
+                {ticketError && (
+                  <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-2.5">
+                    {ticketError}
+                  </p>
+                )}
                 {ticketSuccess && (
                   <p className="text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-2.5">
                     {ticketSuccess}
@@ -1057,6 +1094,11 @@ export function ClientAreaPage() {
                   className="w-full px-4 py-2.5 rounded-lg border border-neutral-300 text-sm"
                 />
               </div>
+              {profileError && (
+                <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-2.5">
+                  {profileError}
+                </p>
+              )}
               {profileSaved && (
                 <p className="text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-2.5">
                   {profileSaved}
@@ -1072,6 +1114,22 @@ export function ClientAreaPage() {
           </div>
         ) : activeTab === 'gestao' && isAdmin ? (
           <div className="space-y-8">
+            <div className="cj-surface-dark-gradient text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-xs font-semibold text-[#FF6A00]">Painel completo</p>
+                <p className="text-sm text-neutral-300">
+                  Aceda à Área Administrativa dedicada para gerir clientes, projectos, documentos,
+                  notificações e suporte.
+                </p>
+              </div>
+              <Link
+                to="/admin"
+                className="cj-btn-gradient inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-semibold whitespace-nowrap shrink-0"
+              >
+                <span>Abrir Área Administrativa</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
             <div className="bg-white rounded-2xl border border-neutral-200 p-7 space-y-4">
               <h2 className="text-xl font-bold text-[#0B0B0B]">
                 Mensagens de contacto ({adminMessages.length})

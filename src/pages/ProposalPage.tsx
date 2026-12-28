@@ -186,7 +186,7 @@ export function ProposalPage() {
               <h2 className="text-2xl font-bold text-[#0B0B0B]">
                 Pedido de proposta registado
               </h2>
-              {confirmationRef !== 'SUBMETIDO' && confirmationRef !== 'CJ-REGISTADO' && (
+              {confirmationRef !== 'SUBMETIDO' && (
                 <p className="font-mono text-sm font-semibold text-[#0B0B0B] tabular-nums">
                   Referência: {confirmationRef}
                 </p>

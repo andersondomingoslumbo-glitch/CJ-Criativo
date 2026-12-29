@@ -12,6 +12,8 @@ import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { ContactsPage } from './pages/ContactsPage';
 import { ProposalPage } from './pages/ProposalPage';
 import { CustomSolutionsPage } from './pages/CustomSolutionsPage';
+import { WebsiteCreationPage } from './pages/WebsiteCreationPage';
+import { WebsiteRequestPage } from './pages/WebsiteRequestPage';
 import { ClientAreaPage } from './pages/ClientAreaPage';
 import { AdminPage } from './pages/AdminPage';
 import { LegalPage } from './pages/LegalPage';
@@ -45,11 +47,15 @@ export default function App() {
               <Route path="/sobre" element={<AboutPage />} />
               <Route path="/servicos" element={<ServicesPage />} />
               <Route path="/servicos/categoria/:slug" element={<CategoryPage />} />
+              <Route path="/servicos/criacao-de-sites-profissionais" element={<WebsiteCreationPage />} />
+              <Route path="/servicos/criacao-de-sites" element={<WebsiteCreationPage />} />
               <Route path="/servicos/:slug" element={<ServiceDetailPage />} />
               <Route path="/projetos" element={<ProjectsPage />} />
               <Route path="/projetos/:slug" element={<ProjectDetailPage />} />
               <Route path="/contactos" element={<ContactsPage />} />
               <Route path="/solicitar-proposta" element={<ProposalPage />} />
+              <Route path="/solicitar-website" element={<WebsiteRequestPage />} />
+              <Route path="/solicitar-orcamento-site" element={<WebsiteRequestPage />} />
               <Route path="/solucoes-personalizadas" element={<CustomSolutionsPage />} />
               <Route path="/area-cliente" element={<ClientAreaPage />} />
               <Route path="/admin" element={<AdminPage />} />
